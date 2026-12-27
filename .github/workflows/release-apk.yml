@@ -22,28 +22,38 @@ jobs:
           SDKMANAGER=$(find "$ANDROID_SDK_ROOT/cmdline-tools" -name sdkmanager -type f | head -n 1)
           yes | "$SDKMANAGER" --licenses > /dev/null || true
           "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0" "build-tools;35.0.0"
+      - name: Cache keystore debug (signature stable)
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: ondelle-debug-keystore-v1
       - name: Gradle (cache)
         uses: gradle/actions/setup-gradle@v4
       - name: Tests + APK debug
         env:
           MWDAT_CLIENT_TOKEN: ${{ secrets.MWDAT_CLIENT_TOKEN }}
         run: ./gradlew testDebugUnitTest assembleDebug --stacktrace || ./gradlew assembleDebug --stacktrace
+      - name: Signature APK
+        run: |
+          APKSIGNER=$(find "$ANDROID_SDK_ROOT/build-tools" -name apksigner -type f | sort | tail -n 1)
+          "$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk || true
+          keytool -printcert -jarfile app/build/outputs/apk/debug/app-debug.apk || true
       - name: Artefact APK
         uses: actions/upload-artifact@v4
         with:
           name: ondelle-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-      - name: Release v0.1.2-beta
+      - name: Release v0.1.3-beta
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eux
           ls -lh app/build/outputs/apk/debug/app-debug.apk
           sha256sum app/build/outputs/apk/debug/app-debug.apk
-          if gh release view v0.1.2-beta > /dev/null 2>&1; then
-            gh release upload v0.1.2-beta app/build/outputs/apk/debug/app-debug.apk --clobber
+          if gh release view v0.1.3-beta > /dev/null 2>&1; then
+            gh release upload v0.1.3-beta app/build/outputs/apk/debug/app-debug.apk --clobber
           else
-            gh release create v0.1.2-beta app/build/outputs/apk/debug/app-debug.apk --prerelease --title "Ondelle v0.1.2-beta — APK debug (beta)" --notes "APK debug Ondelle v0.1.2-beta (prerelease)."
+            gh release create v0.1.3-beta app/build/outputs/apk/debug/app-debug.apk --prerelease --title "Ondelle v0.1.3-beta — APK debug (beta)" --notes "APK debug Ondelle v0.1.3-beta (prerelease). Signature debug stable via cache du keystore."
           fi
-          gh release view v0.1.2-beta --json url,assets
+          gh release view v0.1.3-beta --json url,assets
