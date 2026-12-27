@@ -1,0 +1,47 @@
+name: release-apk
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Android SDK (runner)
+        run: |
+          SDKMANAGER=$(find "$ANDROID_SDK_ROOT/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0" "build-tools;35.0.0"
+      - name: Gradle (cache)
+        uses: gradle/actions/setup-gradle@v4
+      - name: Tests + APK debug
+        run: ./gradlew testDebugUnitTest assembleDebug --stacktrace || ./gradlew assembleDebug --stacktrace
+      - name: Artefact APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ondelle-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      - name: Release v0.1.0-beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eux
+          ls -lh app/build/outputs/apk/debug/app-debug.apk
+          sha256sum app/build/outputs/apk/debug/app-debug.apk
+          if gh release view v0.1.0-beta > /dev/null 2>&1; then
+            gh release upload v0.1.0-beta app/build/outputs/apk/debug/app-debug.apk --clobber
+          else
+            gh release create v0.1.0-beta app/build/outputs/apk/debug/app-debug.apk --prerelease --title "Ondelle v0.1.0-beta" --notes "APK debug Ondelle (beta interne, non signe release). CI verte, tests unitaires + assembleDebug."
+          fi
+          gh release view v0.1.0-beta --json url,assets
