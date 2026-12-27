@@ -1,0 +1,24 @@
+name: unzip-bootstrap
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Decompresser la source Ondelle
+        run: |
+          set -eux
+          unzip -o ondelle-src.zip
+          rm -f ondelle-src.zip .github/workflows/unzip.yml
+          rm -rf .github/workflows/unzip-bootstrap.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Source Ondelle : decompression du ZIP"
+          git push origin HEAD:main
