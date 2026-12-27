@@ -27,6 +27,13 @@ jobs:
         with:
           path: ~/.android/debug.keystore
           key: ondelle-debug-keystore-v1
+      - name: Keystore debug si absent
+        run: |
+          mkdir -p ~/.android
+          if [ ! -f ~/.android/debug.keystore ]; then
+            keytool -genkeypair -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          ls -l ~/.android/debug.keystore
       - name: Gradle (cache)
         uses: gradle/actions/setup-gradle@v4
       - name: Tests + APK debug
@@ -37,7 +44,6 @@ jobs:
         run: |
           APKSIGNER=$(find "$ANDROID_SDK_ROOT/build-tools" -name apksigner -type f | sort | tail -n 1)
           "$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk || true
-          keytool -printcert -jarfile app/build/outputs/apk/debug/app-debug.apk || true
       - name: Artefact APK
         uses: actions/upload-artifact@v4
         with:
