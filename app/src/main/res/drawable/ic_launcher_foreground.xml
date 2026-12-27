@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onde abstraite originale, aucune marque. Dessinée dans la zone sûre
+     centrale (environ 21–87 sur 108) de l’icône adaptative. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Onde haute, corail. -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M30,40 C36,30 42,30 48,40 C54,50 60,50 66,40 C71,32 76,31 80,34"
+        android:strokeWidth="5"
+        android:strokeColor="#FB7185"
+        android:strokeLineCap="round" />
+
+    <!-- Onde centrale, cyan, la plus marquée. -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24,54 C32,38 40,38 48,54 C56,70 64,70 72,54 C78,42 82,40 86,44"
+        android:strokeWidth="7"
+        android:strokeColor="#22D3EE"
+        android:strokeLineCap="round" />
+
+    <!-- Onde basse, violet. -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M28,68 C35,56 42,56 49,68 C56,80 63,80 70,68 C75,59 79,57 82,60"
+        android:strokeWidth="5"
+        android:strokeColor="#A78BFA"
+        android:strokeLineCap="round" />
+</vector>

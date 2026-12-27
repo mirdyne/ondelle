@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes d'interface en français. Aucune marque tierce dans l'UI. -->
+<resources>
+    <string name="app_name" translatable="false">Ondelle</string>
+    <string name="app_tagline">Assistant vocal mains libres</string>
+
+    <!-- Consentements séparés, désactivés par défaut. -->
+    <string name="consent_title">Autorisations</string>
+    <string name="consent_camera">Caméra des lunettes</string>
+    <string name="consent_camera_description">Permet de voir l’aperçu et de prendre une photo quand vous le demandez.</string>
+    <string name="consent_microphone">Microphone du téléphone</string>
+    <string name="consent_microphone_description">Permet d’écouter votre question quand vous appuyez sur le bouton.</string>
+    <string name="consent_cloud">Envoi vers le cloud</string>
+    <string name="consent_cloud_description">Indisponible pour le moment : les réponses sont simulées sur l’appareil.</string>
+
+    <!-- Actions principales. -->
+    <string name="action_connect">Connecter</string>
+    <string name="action_preview">Aperçu</string>
+    <string name="action_photo">Photo</string>
+    <string name="action_ask">Poser une question</string>
+    <string name="action_stop">Arrêter</string>
+
+    <!-- États de la boucle. -->
+    <string name="state_idle">Prêt</string>
+    <string name="state_registering">Enregistrement en cours…</string>
+    <string name="state_connected">Lunettes connectées</string>
+    <string name="state_preview">Aperçu en cours</string>
+    <string name="state_listening">Je vous écoute…</string>
+    <string name="state_thinking">Je réfléchis…</string>
+    <string name="state_speaking">Réponse en cours de lecture</string>
+    <string name="state_error">Une erreur est survenue</string>
+
+    <!-- Transcription, réponse, erreur. -->
+    <string name="transcript_title">Votre question</string>
+    <string name="transcript_empty">Aucune question pour le moment.</string>
+    <string name="response_title">Réponse</string>
+    <string name="response_empty">Aucune réponse pour le moment.</string>
+    <string name="response_simulated">Réponse simulée</string>
+    <string name="error_title">Erreur</string>
+
+    <!-- Descriptions d’accessibilité. -->
+    <string name="cd_preview_image">Aperçu de la caméra des lunettes</string>
+    <string name="cd_preview_empty">Aucun aperçu disponible</string>
+    <string name="cd_last_photo">Dernière photo prise avec les lunettes</string>
+    <string name="cd_app_icon">Icône Ondelle, onde abstraite</string>
+</resources>
