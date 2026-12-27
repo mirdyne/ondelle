@@ -32,16 +32,16 @@ jobs:
           name: ondelle-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-      - name: Release v0.1.0-beta
+      - name: Release v0.1.1-beta
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eux
           ls -lh app/build/outputs/apk/debug/app-debug.apk
           sha256sum app/build/outputs/apk/debug/app-debug.apk
-          if gh release view v0.1.0-beta > /dev/null 2>&1; then
-            gh release upload v0.1.0-beta app/build/outputs/apk/debug/app-debug.apk --clobber
+          if gh release view v0.1.1-beta > /dev/null 2>&1; then
+            gh release upload v0.1.1-beta app/build/outputs/apk/debug/app-debug.apk --clobber
           else
-            gh release create v0.1.0-beta app/build/outputs/apk/debug/app-debug.apk --prerelease --title "Ondelle v0.1.0-beta" --notes "APK debug Ondelle (beta interne, non signe release). CI verte, tests unitaires + assembleDebug."
+            gh release create v0.1.1-beta app/build/outputs/apk/debug/app-debug.apk --prerelease --title "Ondelle v0.1.1-beta" --notes "APK debug Ondelle (beta interne, non signe release). CI verte, tests unitaires + assembleDebug."
           fi
-          gh release view v0.1.0-beta --json url,assets
+          gh release view v0.1.1-beta --json url,assets
