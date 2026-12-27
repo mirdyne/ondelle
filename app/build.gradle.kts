@@ -10,9 +10,9 @@ android {
         applicationId = "fr.mirdyne.ondelle"
         minSdk = 31
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
-        manifestPlaceholders["mwdat_application_id"] = "0"
+        versionCode = 2
+        versionName = "0.1.1"
+        manifestPlaceholders["mwdat_application_id"] = "1675228787710196"
         manifestPlaceholders["mwdat_client_token"] = "0"
         // Canal bêta mise à jour (configurable, repo à créer)
         buildConfigField("String", "UPDATE_GITHUB_OWNER", "\"mirdyne\"")
