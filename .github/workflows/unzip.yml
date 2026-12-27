@@ -14,7 +14,10 @@ jobs:
         run: |
           set -eux
           unzip -o ondelle-src.zip
-          rm -f ondelle-src.zip .github/workflows/unzip.yml
+          echo "===ANDROID_YML_START==="
+          cat .github/workflows/android.yml
+          echo "===ANDROID_YML_END==="
+          rm -f ondelle-src.zip .github/workflows/android.yml
           rm -rf .github/workflows/unzip-bootstrap.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
