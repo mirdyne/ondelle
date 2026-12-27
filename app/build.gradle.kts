@@ -5,7 +5,7 @@ plugins {
 }
 android {
     namespace = "fr.mirdyne.ondelle"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "fr.mirdyne.ondelle"
         minSdk = 31
