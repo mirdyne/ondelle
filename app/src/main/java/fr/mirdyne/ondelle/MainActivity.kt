@@ -91,6 +91,7 @@ class MainActivity : ComponentActivity() {
     private val displayError = MutableStateFlow<String?>(null)
 
     private var askJob: Job? = null
+    private var photo: ByteArray? = null
     private var photoJob: Job? = null
 
     /** Incrémentée à chaque boucle/arrêt pour ignorer les fins périmées. */
@@ -406,7 +407,7 @@ class MainActivity : ComponentActivity() {
                 // la dernière photo prise explicitement et pas encore
                 // jointe à une question. Un échec de capture ne bloque pas
                 // la question, elle part simplement sans photo.
-                var photo: ByteArray? = optionalPhoto()
+                photo = optionalPhoto()
 
                 // 2. Écoute STT fr-FR (push-to-talk, fin sur silence).
                 voiceState.value = LoopState.LISTENING
