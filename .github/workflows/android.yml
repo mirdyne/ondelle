@@ -1,6 +1,7 @@
 # Ondelle — CI Android (debug uniquement).
-# Aucune signature, aucun secret, aucune publication : tests JVM + APK debug
+# Aucune signature, aucune publication : tests JVM + APK debug
 # téléversé comme artefact GitHub Actions, rien d'autre.
+# Le CLIENT_TOKEN Meta est injecté depuis les secrets du dépôt.
 name: Android CI
 
 on:
@@ -34,31 +35,29 @@ jobs:
       # SDK préinstallé du runner (setup-android@v3 échoue : package 'tools' introuvable).
       - name: Android SDK (runner)
         run: |
-          SDKMANAGER=$(find "$ANDROID_SDK_ROOT/cmdline-tools" -name sdkmanager -type f | head -n 1)
-          echo "sdkmanager: $SDKMANAGER"
-          yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0" "build-tools;35.0.0"
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "SDK=$SDK"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
       - name: Gradle (cache)
         uses: gradle/actions/setup-gradle@v4
 
       - name: Tests unitaires
+        env:
+          MWDAT_CLIENT_TOKEN: ${{ secrets.MWDAT_CLIENT_TOKEN }}
         run: ./gradlew testDebugUnitTest --stacktrace
 
       - name: APK debug
+        env:
+          MWDAT_CLIENT_TOKEN: ${{ secrets.MWDAT_CLIENT_TOKEN }}
         run: ./gradlew assembleDebug --stacktrace
 
-      - name: Rapport de tests
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-report
-          path: app/build/reports/tests/testDebugUnitTest
-          if-no-files-found: ignore
-
-      - name: APK debug (artefact)
+      - name: Téléverser l'APK debug
         uses: actions/upload-artifact@v4
         with:
           name: ondelle-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          retention-days: 14
