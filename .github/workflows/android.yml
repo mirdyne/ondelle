@@ -1,7 +1,7 @@
 # Ondelle — CI Android (debug uniquement).
-# Aucune signature, aucune publication : tests JVM + APK debug
-# téléversé comme artefact GitHub Actions, rien d'autre.
+# Aucune publication : tests JVM + APK debug téléversé comme artefact.
 # Le CLIENT_TOKEN Meta est injecté depuis les secrets du dépôt.
+# Le keystore debug est mis en cache pour garder une signature stable.
 name: Android CI
 
 on:
@@ -9,7 +9,6 @@ on:
   pull_request:
   workflow_dispatch:
 
-# Lecture seule : le workflow n'écrit jamais dans le dépôt.
 permissions:
   contents: read
 
@@ -32,7 +31,6 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      # SDK préinstallé du runner (setup-android@v3 échoue : package 'tools' introuvable).
       - name: Android SDK (runner)
         run: |
           SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
@@ -40,6 +38,12 @@ jobs:
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "$SDK/cmdline-tools/latest/bin/sdkmanager" \
             "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      - name: Cache keystore debug (signature stable)
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: ondelle-debug-keystore-v1
 
       - name: Gradle (cache)
         uses: gradle/actions/setup-gradle@v4
